@@ -1,0 +1,12 @@
+
+Set up libraries:
+```{r}
+library(tidyverse)
+library(nycflights13)
+```
+
+Simple plot:
+```{r}
+ggplot(flights, aes(y=air_time, x=carrier)) +
+    geom_col()
+```
