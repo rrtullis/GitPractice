@@ -7,7 +7,14 @@ library(nycflights13)
 
 Simple plot:
 ```{r}
-ggplot(flights, aes(y=air_time, x=carrier)) +
-    geom_col()+
+
+flights |>
+    drop_na(air_time, carrier) |>
+    mutate(
+    carrier = fct_infreq(carrier),
+    carrier = fct_rev(carrier)    
+    )
+    ggplot(aes(y=air_time, x=carrier)) +
+    geom_col() +
     coord_flip()
 ```
